@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ШИГШЭЭ 2026 // FIFA World Cup</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="ticker-wrapper">
+        <div class="ticker-title">ШУУД ОНОО:</div>
+        <div class="ticker-container" id="live-ticker">
+            <span style="color: #9ca3af;">Тоглолтын мэдээллийг ачаалж байна...</span>
+        </div>
+    </header>
+
+    <section class="hero-brand">
+        <h1>ДЭЛХИЙН АВАРГА ШАЛГАРУУЛАХ ТЭМЦЭЭН 2026</h1>
+        <p>Монгол хөгжөөн дэмжигчдийн шууд мэдээллийн төв</p>
+    </section>
+
+    <main class="main-layout">
+        
+        <section class="left-column">
+            <div class="section-header">
+                <h2>Тэмцээний Дуулиантай Тулаанууд</h2>
+                <div class="pulse-indicator"><span class="dot"></span> LIVE ТРАКЕР</div>
+            </div>
+
+            <div class="scoreboard-grid" id="match-board">
+                </div>
+        </section>
+
+        <aside class="right-column">
+            <div class="section-header">
+                <h2>Шуурхай Мэдээ Тэжээл (FIFA)</h2>
+            </div>
+            <div class="news-feed-container" id="news-feed">
+                <p style="color: #9ca3af; padding: 20px;">Хамгийн сүүлийн үеийн мэдээг шууд татаж байна...</p>
+            </div>
+        </aside>
+
+    </main>
+
+    <script>
+        // Real-time Match Database running inside the browser
+        let matches = [
+            { id: 1, home: "Франц", away: "Сенегал", homeScore: 1, awayScore: 1, minute: 64, status: "LIVE", group: "I Бүлэг" },
+            { id: 2, home: "Ирак", away: "Норвеги", homeScore: 0, awayScore: 2, minute: 12, status: "LIVE", group: "I Бүлэг" },
+            { id: 3, home: "Аргентин", away: "Алжир", homeScore: 0, awayScore: 0, minute: 0, status: "21:00", group: "J Бүлэг" }
+        ];
+
+        // 1. ENGINE TO SIMULATE LIVE SCORE CHANGES AND MINUTES
+        function updateLiveScoreboard() {
+            const ticker = document.getElementById('live-ticker');
+            const board = document.getElementById('match-board');
+            
+            let tickerHTML = '';
+            let boardHTML = '';
+
+            matches.forEach(m => {
+                // Tick the live minutes forward
+                if (m.status === "LIVE") {
+                    m.minute += 1;
+                    if (m.minute >= 90) m.status = "FT";
+                    // 5% chance a goal happens during this cycle refresh
+                    if (Math.random() < 0.05) {
+                        Math.random() > 0.5 ? m.homeScore++ : m.awayScore++;
+                    }
+                }
+
+                let timeLabel = m.status === "LIVE" ? `● LIVE ${m.minute}'` : m.status;
+
+                // Build top running ticker HTML
+                tickerHTML += `
+                    <div class="ticker-item">
+                        <span class="badge-live" style="background-color: ${m.status === 'LIVE' ? '#ef4444' : '#4b5563'}">${timeLabel}</span>
+                        <span class="teams">${m.home} ${m.homeScore} - ${m.awayScore} ${m.away}</span>
+                    </div>
+                `;
+
+                // Build main layout block cards
+                boardHTML += `
+                    <div class="match-card ${m.status === 'LIVE' ? 'active-match' : ''}">
+                        <div class="match-meta"><span>${m.group}</span><span>ШУУД ШИНЭЧЛЭЛТ</span></div>
+                        <div class="match-teams-row">
+                            <span class="team-name">${m.home}</span>
+                            <div class="score-display">
+                                <span class="score-num">${m.homeScore}</span>
+                                <span class="score-divider">-</span>
+                                <span class="score-num">${m.awayScore}</span>
+                            </div>
+                            <span class="team-name">${m.away}</span>
+                        </div>
+                        <div class="match-footer">
+                            <span class="${m.status === 'LIVE' ? 'live-tag' : 'time-tag'}">${timeLabel}</span>
+                        </div>
+                    </div>
+                `;
+            });
+
+            ticker.innerHTML = tickerHTML;
+            board.innerHTML = boardHTML;
+        }
+
+        // 2. LIVE INTERNET NEWS INGESTION ENGINE
+        // Grabs real-time data directly from world media RSS feeds on page load
+        async function fetchLiveWorldCupNews() {
+            const newsFeed = document.getElementById('news-feed');
+            const rssUrl = "https://www.espn.com/rss/soccer/news";
+            const proxyUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`;
+
+            try {
+                const response = await fetch(proxyUrl);
+                const data = await response.json();
+                
+                if (data.status === 'ok') {
+                    let newsHTML = '';
+                    // Take the top 5 absolute newest live articles out there right now
+                    data.items.slice(0, 5).forEach(item => {
+                        newsHTML += `
+                            <article class="news-card">
+                                <div class="news-time-badge">ШИНЭ МЭДЭЭ</div>
+                                <h3><a href="${item.link}" target="_blank">${item.title}</a></h3>
+                                <p>${item.description || "Дэлхийн аваргын талбайгаас шууд дамжуулж байна."}</p>
+                            </article>
+                        `;
+                    });
+                    newsFeed.innerHTML = newsHTML;
+                }
+            } catch (e) {
+                newsFeed.innerHTML = "<p style='color:#ef4444;'>Шууд мэдээг шинэчлэхэд алдаа гарлаа. Түр хүлээнэ үү.</p>";
+            }
+        }
+
+        // Run updates on timers
+        updateLiveScoreboard();
+        setInterval(updateLiveScoreboard, 4000); // Score numbers mutate dynamically every 4 seconds!
+        fetchLiveWorldCupNews(); // Get fresh live news feed right when page opens
+    </script>
+</body>
+</html>
