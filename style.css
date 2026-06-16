@@ -1,0 +1,53 @@
+:root {
+    --bg-dark: #0b0f19;
+    --card-bg: #111827;
+    --neon-green: #10b981;
+    --border: #1f2937;
+    --text: #f1f5f9;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
+body { background-color: var(--bg-dark); color: var(--text); padding-bottom: 50px; }
+
+/* TICKER */
+.ticker-wrapper { background: #000; border-bottom: 1px solid var(--border); display: flex; align-items: center; height: 45px; }
+.ticker-title { background: var(--neon-green); color: #000; font-weight: bold; padding: 0 15px; height: 100%; display: flex; align-items: center; font-size: 12px; }
+.ticker-container { display: flex; gap: 35px; padding-left: 20px; overflow: hidden; }
+.ticker-item { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: bold; }
+.badge-live { color: white; font-size: 10px; padding: 2px 6px; border-radius: 4px; font-weight: bold; }
+
+/* HERO */
+.hero-brand { background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), #1e293b; padding: 40px 5%; border-bottom: 3px solid var(--neon-green); }
+.hero-brand h1 { font-size: 1.8rem; font-weight: 800; }
+.hero-brand p { color: #9ca3af; margin-top: 5px; font-size: 14px; }
+
+/* LAYOUT */
+.main-layout { display: grid; grid-template-columns: 1.6fr 1fr; gap: 30px; padding: 30px 5%; }
+@media(max-width: 900px) { .main-layout { grid-template-columns: 1fr; } }
+
+.section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.section-header h2 { font-size: 1.3rem; border-left: 4px solid var(--neon-green); padding-left: 10px; }
+
+/* SCORE CARDS */
+.scoreboard-grid { display: flex; flex-direction: column; gap: 15px; }
+.match-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+.active-match { border-color: var(--neon-green); }
+.match-meta { display: flex; justify-content: space-between; font-size: 11px; color: #6b7280; }
+.match-teams-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; text-align: center; margin: 15px 0; }
+.team-name { font-size: 1.1rem; font-weight: bold; }
+.score-display { background: #030712; padding: 8px 20px; border-radius: 6px; display: inline-flex; gap: 10px; font-size: 1.5rem; font-weight: 900; margin: 0 15px; }
+.score-divider { color: #4b5563; }
+.live-tag { color: #ef4444; font-weight: bold; font-size: 12px; }
+.time-tag { color: #6b7280; font-size: 12px; }
+
+/* NEWS CARDS */
+.news-feed-container { display: flex; flex-direction: column; gap: 15px; }
+.news-card { background: var(--card-bg); border: 1px solid var(--border); padding: 20px; border-radius: 10px; }
+.news-time-badge { color: var(--neon-green); font-size: 10px; font-weight: bold; margin-bottom: 5px; }
+.news-card h3 a { color: #fff; text-decoration: none; font-size: 1.1rem; font-weight: bold; }
+.news-card h3 a:hover { color: var(--neon-green); }
+.news-card p { color: #9ca3af; font-size: 13px; margin-top: 8px; line-height: 1.4; }
+
+/* PULSE ANIMATION */
+.pulse-indicator { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: bold; color: var(--neon-green); }
+.pulse-indicator .dot { width: 8px; height: 8px; background: var(--neon-green); border-radius: 50%; display: inline-block; box-shadow: 0 0 8px var(--neon-green); }
